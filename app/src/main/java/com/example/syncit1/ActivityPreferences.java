@@ -1,3 +1,4 @@
+
 package com.example.syncit1;
 
 import android.os.Bundle;
@@ -19,6 +20,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.WriteBatch;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -136,8 +138,7 @@ public class ActivityPreferences extends AppCompatActivity {
             }
 
             // שמירת התשובה של השאלה הנוכחית
-            RadioButton selectedButton =
-                    findViewById(selectedId);
+            RadioButton selectedButton = findViewById(selectedId);
 
             selectedAnswers[currentQuestion] =
                     selectedButton.getText().toString();
@@ -199,7 +200,8 @@ public class ActivityPreferences extends AppCompatActivity {
         }
     }
 
-    // שמירת שאלון ההעדפות ב-Firestore
+    // שמירת שאלון ההעדפות באוסף Preferences
+    // והוספת מזהה השאלון למסמך הקבוצה
     private void savePreferences() {
 
         if (groupId == null || groupId.trim().isEmpty()) {
@@ -243,24 +245,50 @@ public class ActivityPreferences extends AppCompatActivity {
             answerList.add(answerData);
         }
 
+        // יצירת מזהה ייחודי לשאלון לפי המשתמש והקבוצה
+        String preferenceId = groupId + "_" + userId;
+
         // יצירת מסמך ההעדפות של המשתמש
         Map<String, Object> preferencesData =
                 new HashMap<>();
 
         preferencesData.put("userId", userId);
+        preferencesData.put("groupId", groupId);
         preferencesData.put("answers", answerList);
         preferencesData.put("completed", true);
         preferencesData.put("questionnaireVersion", 1);
         preferencesData.put("updatedAt",
                 FieldValue.serverTimestamp());
 
-        // שמירה בתוך הקבוצה, במסמך אישי לכל משתמש
-        FirebaseFirestore.getInstance()
-                .collection("Groups")
-                .document(groupId)
-                .collection("Preferences")
-                .document(userId)
-                .set(preferencesData, SetOptions.merge())
+        // הפניה למסמך ההעדפות באוסף הראשי
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        var preferencesRef = db.collection("Preferences")
+                .document(preferenceId);
+
+        // הפניה למסמך הקבוצה
+        var groupRef = db.collection("Groups")
+                .document(groupId);
+
+        // יצירת פעולת שמירה משותפת
+        WriteBatch batch = db.batch();
+
+        // שמירת השאלון באוסף Preferences
+        batch.set(
+                preferencesRef,
+                preferencesData,
+                SetOptions.merge()
+        );
+
+        // הוספת מזהה השאלון למערך preferenceIds בקבוצה
+        batch.update(
+                groupRef,
+                "preferenceIds",
+                FieldValue.arrayUnion(preferenceId)
+        );
+
+        // ביצוע שתי פעולות השמירה יחד
+        batch.commit()
 
                 .addOnSuccessListener(unused -> {
 
