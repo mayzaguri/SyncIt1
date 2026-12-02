@@ -10,7 +10,7 @@
     android:layoutDirection="rtl"
     tools:context=".MyTripsActivity">
 
-    <!-- Top Header -->
+    <!-- Header -->
     <TextView
         android:id="@+id/tvMenu"
         android:layout_width="48dp"
@@ -88,22 +88,109 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Trips List -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMyTrips"
+    <!-- Two independent columns -->
+    <LinearLayout
+        android:id="@+id/tripsColumns"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layoutDirection="rtl"
         android:layout_marginTop="14dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
         android:layout_marginBottom="12dp"
-        android:clipToPadding="false"
-        android:paddingBottom="12dp"
         app:layout_constraintTop_toBottomOf="@id/tvMyTripsTitle"
         app:layout_constraintBottom_toTopOf="@id/btnCreateTrip"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:listitem="@layout/item_trip"/>
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Pending column - Right -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="בהמתנה ⏳"
+                android:textColor="#A66B12"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="8dp"/>
+
+            <TextView
+                android:id="@+id/tvPendingEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="אין טיולים בהמתנה"
+                android:textColor="#71869B"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:visibility="gone"
+                android:padding="8dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPendingTrips"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingBottom="12dp"
+                tools:listitem="@layout/item_trip"/>
+
+        </LinearLayout>
+
+        <!-- Vertical divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#D6E3F0"/>
+
+        <!-- Ready column - Left -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="מוכנים ✈️"
+                android:textColor="#267A52"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="8dp"/>
+
+            <TextView
+                android:id="@+id/tvReadyEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="אין טיולים מוכנים עדיין"
+                android:textColor="#71869B"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:visibility="gone"
+                android:padding="8dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvReadyTrips"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingBottom="12dp"
+                tools:listitem="@layout/item_trip"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
 
     <!-- Create Trip Button -->
     <Button

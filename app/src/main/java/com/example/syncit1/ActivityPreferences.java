@@ -1,6 +1,6 @@
-
 package com.example.syncit1;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -185,7 +185,6 @@ public class ActivityPreferences extends AppCompatActivity {
                 radioButtons[i].setVisibility(View.VISIBLE);
 
             } else {
-
                 radioButtons[i].setVisibility(View.GONE);
             }
         }
@@ -195,7 +194,6 @@ public class ActivityPreferences extends AppCompatActivity {
             btnNextQuestion.setText("סיום ✓");
 
         } else {
-
             btnNextQuestion.setText("המשך ←");
         }
     }
@@ -295,10 +293,19 @@ public class ActivityPreferences extends AppCompatActivity {
                     Toast.makeText(
                             ActivityPreferences.this,
                             "שאלון ההעדפות נשמר בהצלחה! ✈️",
-                            Toast.LENGTH_LONG
+                            Toast.LENGTH_SHORT
                     ).show();
 
-                    btnNextQuestion.setText("נשמר בהצלחה ✓");
+                    // מעבר למסך My Trips לאחר שמירה מוצלחת
+                    Intent intent = new Intent(
+                            ActivityPreferences.this,
+                            MyTripsActivity.class
+                    );
+
+                    startActivity(intent);
+
+                    // מניעת חזרה לשאלון לאחר סיום
+                    finish();
 
                 })
 
