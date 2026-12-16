@@ -1,6 +1,7 @@
 
 package com.example.syncit1;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -12,10 +13,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.android.gms.tasks.Task;
@@ -37,11 +40,18 @@ public class MyTripsActivity extends AppCompatActivity
 
     private TextView tvPendingEmpty;
     private TextView tvReadyEmpty;
+    private TextView tvWelcome;
+
+    private TextView tvMenu;
+
+    private DrawerLayout drawerLayout;
+    private View navigationDrawer;
 
     private TripAdapter pendingAdapter;
     private TripAdapter readyAdapter;
 
     private FirebaseFirestore db;
+    private FirebaseAuth auth;
 
     private final List<Map<String, Object>> trips =
             new ArrayList<>();
@@ -53,8 +63,9 @@ public class MyTripsActivity extends AppCompatActivity
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_my_trips);
 
+        // התאמת התוכן לשורת המערכת
         ViewCompat.setOnApplyWindowInsetsListener(
-                findViewById(R.id.main), (v, insets) -> {
+                findViewById(R.id.mainContent), (v, insets) -> {
 
                     Insets systemBars = insets.getInsets(
                             WindowInsetsCompat.Type.systemBars());
@@ -70,6 +81,22 @@ public class MyTripsActivity extends AppCompatActivity
                 });
 
         db = FirebaseFirestore.getInstance();
+        auth = FirebaseAuth.getInstance();
+
+        // חיבור רכיבי התפריט
+        drawerLayout = findViewById(R.id.main);
+        navigationDrawer = findViewById(R.id.navigationDrawer);
+
+        tvMenu = findViewById(R.id.tvMenu);
+        tvWelcome = findViewById(R.id.tvWelcome);
+
+        // פתיחת התפריט הצדדי
+        tvMenu.setOnClickListener(v ->
+                drawerLayout.openDrawer(navigationDrawer)
+        );
+
+        setupDrawerMenu();
+        loadUserName();
 
         // חיבור שתי הרשימות
         rvPendingTrips = findViewById(R.id.rvPendingTrips);
@@ -78,7 +105,6 @@ public class MyTripsActivity extends AppCompatActivity
         tvPendingEmpty = findViewById(R.id.tvPendingEmpty);
         tvReadyEmpty = findViewById(R.id.tvReadyEmpty);
 
-        // גלילה אנכית עצמאית לכל טור
         rvPendingTrips.setLayoutManager(
                 new LinearLayoutManager(this)
         );
@@ -90,16 +116,114 @@ public class MyTripsActivity extends AppCompatActivity
         rvPendingTrips.setHasFixedSize(false);
         rvReadyTrips.setHasFixedSize(false);
 
-        // Adapter לטיולים בהמתנה
         pendingAdapter = new TripAdapter(this, false);
-
-        // Adapter לטיולים מוכנים
         readyAdapter = new TripAdapter(this, true);
 
         rvPendingTrips.setAdapter(pendingAdapter);
         rvReadyTrips.setAdapter(readyAdapter);
 
         loadMyTrips();
+    }
+
+    // הגדרת פעולות התפריט הצדדי
+    private void setupDrawerMenu() {
+
+        findViewById(R.id.btn_album).setOnClickListener(v -> {
+
+            drawerLayout.closeDrawer(navigationDrawer);
+
+            Toast.makeText(
+                    this,
+                    "אלבום התמונות יתווסף בהמשך 📸",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
+
+        findViewById(R.id.btnCreateJoinTrip).setOnClickListener(v -> {
+
+            drawerLayout.closeDrawer(navigationDrawer);
+
+            Intent intent = new Intent(
+                    MyTripsActivity.this,
+                    HomeActivity.class
+            );
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+            finish();
+        });
+
+        findViewById(R.id.btnLogout).setOnClickListener(v -> {
+
+            drawerLayout.closeDrawer(navigationDrawer);
+
+            new AlertDialog.Builder(this)
+                    .setTitle("התנתקות")
+                    .setMessage("האם את בטוחה שברצונך להתנתק?")
+                    .setNegativeButton("ביטול", (dialog, which) ->
+                            dialog.dismiss()
+                    )
+                    .setPositiveButton("התנתקות", (dialog, which) -> {
+
+                        auth.signOut();
+
+                        Intent intent = new Intent(
+                                MyTripsActivity.this,
+                                MainActivity.class
+                        );
+
+                        intent.setFlags(
+                                Intent.FLAG_ACTIVITY_NEW_TASK |
+                                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        );
+
+                        startActivity(intent);
+                        finish();
+                    })
+                    .show();
+        });
+    }
+
+    // טעינת שם המשתמש מ-Firestore
+    private void loadUserName() {
+
+        FirebaseUser currentUser = auth.getCurrentUser();
+
+        if (currentUser == null) {
+            tvWelcome.setText("שלום! 👋");
+            return;
+        }
+
+        String userId = currentUser.getUid();
+
+        db.collection("Users")
+                .document(userId)
+                .get()
+                .addOnSuccessListener(userSnapshot -> {
+
+                    if (userSnapshot.exists()) {
+
+                        String name = userSnapshot.getString("name");
+
+                        if (name != null && !name.trim().isEmpty()) {
+                            tvWelcome.setText(
+                                    "שלום, " + name.trim() + "! 👋"
+                            );
+                        } else {
+                            tvWelcome.setText("שלום! 👋");
+                        }
+
+                    } else {
+                        tvWelcome.setText("שלום! 👋");
+                    }
+                })
+                .addOnFailureListener(e ->
+                        tvWelcome.setText("שלום! 👋")
+                );
     }
 
     // טעינת כל הקבוצות של המשתמש
@@ -130,25 +254,21 @@ public class MyTripsActivity extends AppCompatActivity
                         return;
                     }
 
-                    Object groupIdsObject =
-                            userSnapshot.get("groupIds");
+                    Object groupIdsObject = userSnapshot.get("groupIds");
 
                     if (!(groupIdsObject instanceof List<?>)) {
                         refreshTripLists();
                         return;
                     }
 
-                    List<?> groupIdsList =
-                            (List<?>) groupIdsObject;
+                    List<?> groupIdsList = (List<?>) groupIdsObject;
 
-                    // מניעת מזהי קבוצות כפולים
                     Set<String> groupIds = new LinkedHashSet<>();
 
                     for (Object id : groupIdsList) {
 
                         if (id instanceof String
                                 && !((String) id).trim().isEmpty()) {
-
                             groupIds.add((String) id);
                         }
                     }
@@ -173,8 +293,7 @@ public class MyTripsActivity extends AppCompatActivity
     // טעינת מסמכי הקבוצות
     private void loadGroups(List<String> groupIds) {
 
-        List<Task<DocumentSnapshot>> groupTasks =
-                new ArrayList<>();
+        List<Task<DocumentSnapshot>> groupTasks = new ArrayList<>();
 
         for (String groupId : groupIds) {
 
@@ -208,8 +327,7 @@ public class MyTripsActivity extends AppCompatActivity
 
                         trip.put("groupId", groupId);
 
-                        Object membersObject =
-                                trip.get("memberIds");
+                        Object membersObject = trip.get("memberIds");
 
                         List<?> memberIds =
                                 membersObject instanceof List<?>
@@ -248,7 +366,13 @@ public class MyTripsActivity extends AppCompatActivity
             List<?> memberIds,
             List<?> preferenceIds) {
 
-        int totalQuestionnaires = memberIds.size();
+        // מספר השאלונים הכולל נקבע לפי מספר המשתתפים שהוגדר לטיול
+        Object maxMembersObject = trip.get("maxMembers");
+
+        int totalQuestionnaires =
+                maxMembersObject instanceof Number
+                        ? ((Number) maxMembersObject).intValue()
+                        : memberIds.size();
 
         List<Task<DocumentSnapshot>> preferenceTasks =
                 new ArrayList<>();
@@ -257,8 +381,7 @@ public class MyTripsActivity extends AppCompatActivity
 
             if (preferenceIdObject instanceof String) {
 
-                String preferenceId =
-                        (String) preferenceIdObject;
+                String preferenceId = (String) preferenceIdObject;
 
                 preferenceTasks.add(
                         db.collection("Preferences")
@@ -282,8 +405,7 @@ public class MyTripsActivity extends AppCompatActivity
         Tasks.whenAllSuccess(preferenceTasks)
                 .addOnSuccessListener(results -> {
 
-                    Set<String> completedUserIds =
-                            new HashSet<>();
+                    Set<String> completedUserIds = new HashSet<>();
 
                     for (Object result : results) {
 
@@ -343,7 +465,6 @@ public class MyTripsActivity extends AppCompatActivity
 
         trip.put("questionnairesProgress", progress);
 
-        // בדיקה האם הפלנר נוצר ונשמר
         Object plannerObject = trip.get("plannerCreated");
 
         boolean plannerCreated =
@@ -360,11 +481,8 @@ public class MyTripsActivity extends AppCompatActivity
     // חלוקה לשני טורים
     private void refreshTripLists() {
 
-        List<Map<String, Object>> pendingTrips =
-                new ArrayList<>();
-
-        List<Map<String, Object>> readyTrips =
-                new ArrayList<>();
+        List<Map<String, Object>> pendingTrips = new ArrayList<>();
+        List<Map<String, Object>> readyTrips = new ArrayList<>();
 
         for (Map<String, Object> trip : trips) {
 
@@ -382,14 +500,12 @@ public class MyTripsActivity extends AppCompatActivity
                     ? ((Number) totalObject).intValue()
                     : 0;
 
-            Object plannerObject =
-                    trip.get("plannerCreated");
+            Object plannerObject = trip.get("plannerCreated");
 
             boolean plannerCreated =
                     plannerObject instanceof Boolean
                             && (Boolean) plannerObject;
 
-            // טיול מוכן רק אם כולם סיימו ונוצר פלנר
             boolean isReady =
                     total > 0
                             && completed == total
@@ -405,7 +521,6 @@ public class MyTripsActivity extends AppCompatActivity
         pendingAdapter.setTrips(pendingTrips);
         readyAdapter.setTrips(readyTrips);
 
-        // הודעות כאשר אין טיולים בטור
         tvPendingEmpty.setVisibility(
                 pendingTrips.isEmpty()
                         ? View.VISIBLE

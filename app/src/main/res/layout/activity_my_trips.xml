@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.drawerlayout.widget.DrawerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,204 +10,271 @@
     android:layoutDirection="rtl"
     tools:context=".MyTripsActivity">
 
-    <!-- Header -->
-    <TextView
-        android:id="@+id/tvMenu"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:gravity="center"
-        android:text="☰"
-        android:textColor="#173D69"
-        android:textSize="27sp"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F3F8FD">
 
-    <TextView
-        android:id="@+id/tvLogo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Sync It! ✈"
-        android:textColor="#245B91"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="@id/tvMenu"
-        app:layout_constraintBottom_toBottomOf="@id/tvMenu"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        <TextView
+            android:id="@+id/tvMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="☰"
+            android:textColor="#173D69"
+            android:textSize="27sp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"/>
 
-    <!-- Welcome -->
-    <TextView
-        android:id="@+id/tvWelcome"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:text="היי, ברוכים הבאים! 👋"
-        android:textColor="#173D69"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:gravity="end"
-        app:layout_constraintTop_toBottomOf="@id/tvMenu"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        <TextView
+            android:id="@+id/tvLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sync It! ✈"
+            android:textColor="#245B91"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="@id/tvMenu"
+            app:layout_constraintBottom_toBottomOf="@id/tvMenu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-    <TextView
-        android:id="@+id/tvWelcomeSubtitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:text="ההרפתקאות שלך מתחילות כאן 🌍"
-        android:textColor="#71869B"
-        android:textSize="15sp"
-        android:gravity="end"
-        app:layout_constraintTop_toBottomOf="@id/tvWelcome"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Trips Title -->
-    <TextView
-        android:id="@+id/tvMyTripsTitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:text="הטיולים שלי ✈️"
-        android:textColor="#173D69"
-        android:textSize="21sp"
-        android:textStyle="bold"
-        android:gravity="end"
-        app:layout_constraintTop_toBottomOf="@id/tvWelcomeSubtitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Two independent columns -->
-    <LinearLayout
-        android:id="@+id/tripsColumns"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="horizontal"
-        android:layoutDirection="rtl"
-        android:layout_marginTop="14dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="12dp"
-        app:layout_constraintTop_toBottomOf="@id/tvMyTripsTitle"
-        app:layout_constraintBottom_toTopOf="@id/btnCreateTrip"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Pending column - Right -->
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvWelcome"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:padding="4dp">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:text="שלום! 👋"
+            android:textColor="#173D69"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="end"
+            app:layout_constraintTop_toBottomOf="@id/tvMenu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="בהמתנה ⏳"
-                android:textColor="#A66B12"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:padding="8dp"/>
+        <TextView
+            android:id="@+id/tvWelcomeSubtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:text="ההרפתקאות שלך מתחילות כאן 🌍"
+            android:textColor="#71869B"
+            android:textSize="15sp"
+            android:gravity="end"
+            app:layout_constraintTop_toBottomOf="@id/tvWelcome"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-            <TextView
-                android:id="@+id/tvPendingEmpty"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="אין טיולים בהמתנה"
-                android:textColor="#71869B"
-                android:textSize="12sp"
-                android:gravity="center"
-                android:visibility="gone"
-                android:padding="8dp"/>
+        <TextView
+            android:id="@+id/tvMyTripsTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:text="הטיולים שלי ✈️"
+            android:textColor="#173D69"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:gravity="end"
+            app:layout_constraintTop_toBottomOf="@id/tvWelcomeSubtitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvPendingTrips"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
+        <LinearLayout
+            android:id="@+id/tripsColumns"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl"
+            android:layout_marginTop="14dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="12dp"
+            app:layout_constraintTop_toBottomOf="@id/tvMyTripsTitle"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:clipToPadding="false"
-                android:paddingBottom="12dp"
-                tools:listitem="@layout/item_trip"/>
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="בהמתנה ⏳"
+                    android:textColor="#A66B12"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvPendingEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="אין טיולים בהמתנה"
+                    android:textColor="#71869B"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:padding="8dp"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPendingTrips"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:paddingBottom="12dp"
+                    tools:listitem="@layout/item_trip"/>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#D6E3F0"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="מוכנים ✈️"
+                    android:textColor="#267A52"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvReadyEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="אין טיולים מוכנים עדיין"
+                    android:textColor="#71869B"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:padding="8dp"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvReadyTrips"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:paddingBottom="12dp"
+                    tools:listitem="@layout/item_trip"/>
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Vertical divider -->
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/navigationDrawer"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="20dp"
+        android:elevation="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sync It! ✈"
+            android:textColor="#245B91"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingTop="24dp"
+            android:paddingBottom="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="התפריט שלי"
+            android:textColor="#71869B"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:paddingBottom="20dp"/>
+
         <View
-            android:layout_width="1dp"
-            android:layout_height="match_parent"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
             android:background="#D6E3F0"/>
 
-        <!-- Ready column - Left -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:padding="4dp">
+        <TextView
+            android:id="@+id/btn_album"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="📸   אלבום תמונות"
+            android:textColor="#173D69"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="מוכנים ✈️"
-                android:textColor="#267A52"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:padding="8dp"/>
+        <TextView
+            android:id="@+id/btnCreateJoinTrip"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="✈️   יצירה והצטרפות לטיול"
+            android:textColor="#173D69"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"/>
 
-            <TextView
-                android:id="@+id/tvReadyEmpty"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="אין טיולים מוכנים עדיין"
-                android:textColor="#71869B"
-                android:textSize="12sp"
-                android:gravity="center"
-                android:visibility="gone"
-                android:padding="8dp"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#D6E3F0"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"/>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvReadyTrips"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:clipToPadding="false"
-                android:paddingBottom="12dp"
-                tools:listitem="@layout/item_trip"/>
-
-        </LinearLayout>
+        <TextView
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🚪   התנתקות"
+            android:textColor="#B44343"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"/>
 
     </LinearLayout>
 
-    <!-- Create Trip Button -->
-    <Button
-        android:id="@+id/btnCreateTrip"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="20dp"
-        android:text="יצירת טיול חדש +"
-        android:textColor="#FFFFFF"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:backgroundTint="#347CB8"
-        app:cornerRadius="14dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.drawerlayout.widget.DrawerLayout>

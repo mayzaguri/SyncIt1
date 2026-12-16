@@ -494,6 +494,9 @@ public class HomeActivity extends AppCompatActivity {
             groupData.put("maxMembers", maxMembers);
             groupData.put("isClosed", false);
 
+            // הפלנר עדיין לא נוצר
+            groupData.put("plannerCreated", false);
+
             // הוספת יוצר הטיול לרשימת החברים
             groupData.put(
                     "memberIds",
