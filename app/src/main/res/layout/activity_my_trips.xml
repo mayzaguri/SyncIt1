@@ -255,6 +255,20 @@
             android:focusable="true"
             android:background="?attr/selectableItemBackground"/>
 
+        <!-- כפתור זמני לבדיקת מסך הפלנר -->
+        <TextView
+            android:id="@+id/btnTestPlanner"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🗺️   תצוגת פלנר (בדיקה)"
+            android:textColor="#245B91"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"/>
+
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"

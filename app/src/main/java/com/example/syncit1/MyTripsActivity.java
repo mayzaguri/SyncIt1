@@ -1,4 +1,3 @@
-
 package com.example.syncit1;
 
 import android.content.Intent;
@@ -155,6 +154,19 @@ public class MyTripsActivity extends AppCompatActivity
 
             startActivity(intent);
             finish();
+        });
+
+        // פתיחת הפלנר לצורך בדיקת המסך בלבד
+        findViewById(R.id.btnTestPlanner).setOnClickListener(v -> {
+
+            drawerLayout.closeDrawer(navigationDrawer);
+
+            Intent intent = new Intent(
+                    MyTripsActivity.this,
+                    PlannerActivity.class
+            );
+
+            startActivity(intent);
         });
 
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
